@@ -1,0 +1,44 @@
+[
+  {
+    "id": "083b9ab2-d709-4e2e-a4e4-0ad6a6b9bc4b",
+    "question": "Do you do hair coloring?",
+    "caller_id": "002",
+    "status": "resolved",
+    "answer": "Yes, we offer professional hair coloring services.",
+    "created_at": "2025-10-31T06:41:46.420803",
+    "resolved_at": null
+  },
+  {
+    "id": "2dae4201-9f67-4380-96fd-194878226f88",
+    "question": "Do you do hair coloring?",
+    "caller_id": "002",
+    "status": "resolved",
+    "answer": "sjfksjdfn",
+    "created_at": "2025-10-31T06:44:49.763818",
+    "resolved_at": null
+  },
+  {
+    "id": "test123",
+    "question": "What are your salon hours?",
+    "caller_id": "009",
+    "status": "resolved",
+    "created_at": "2025-10-31T10:45:00",
+    "answer": "We are open from 9 AM to 7 PM."
+  },
+  {
+    "id": "d66c36e8-f495-4184-8159-98f671f66385",
+    "caller_id": "001",
+    "question": "Do you offer facial treatments?",
+    "status": "resolved",
+    "created_at": "2025-10-31T10:32:58.605215",
+    "answer": "Yes, we offer premium facial treatments with organic products."
+  },
+  {
+    "id": "89e20ccb-bdc5-4b66-9a39-a0f3a5e056cd",
+    "caller_id": "003",
+    "question": "What time do you open on weekends?",
+    "status": "resolved",
+    "created_at": "2025-10-31T10:36:13.183987",
+    "answer": "We open from 10 AM to 6 PM on weekends."
+  }
+]
