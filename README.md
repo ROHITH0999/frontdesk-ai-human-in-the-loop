@@ -41,8 +41,7 @@ frontdesk-ai/
 ├── requests.json # Stores agent-submitted questions
 └── knowledge_base.json # Stores learned Q&A pairs
 
-yaml
-Copy code
+
 
 ---
 
