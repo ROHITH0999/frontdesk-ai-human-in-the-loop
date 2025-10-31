@@ -18,30 +18,27 @@ Each response automatically updates the shared knowledge base, helping the AI le
 ## 🏗️ Project Structure
 
 frontdesk-ai/
-│
 ├── backend/
-│ ├── main.py # FastAPI app entrypoint
-│ ├── agent/
-│ │ ├── routes.py # Agent API endpoints
-│ │ ├── knowledge_base.py # AI learning logic
-│ └── supervisor/
-│ └── routes.py # Supervisor API endpoints
+│   ├── main.py                      # FastAPI app entrypoint
+│   ├── agent/
+│   │   ├── routes.py                # Agent API endpoints
+│   │   └── knowledge_base.py        # AI learning logic
+│   └── supervisor/
+│       └── routes.py                # Supervisor API endpoints
 │
 ├── frontend/
-│ ├── src/
-│ │ ├── App.jsx # Main app with routing
-│ │ ├── pages/
-│ │ │ ├── Requests.jsx # Pending requests UI
-│ │ │ ├── LearnedAnswers.jsx # Learned answers page
-│ │ │ └── SupervisorDashboard.jsx
-│ │ └── Navbar.jsx # Navigation bar (inline CSS)
-│ └── index.css, main.jsx, etc.
+│   ├── src/
+│   │   ├── App.jsx                  # Main app with routing
+│   │   ├── pages/
+│   │   │   ├── Requests.jsx         # Pending requests UI
+│   │   │   ├── LearnedAnswers.jsx   # Learned answers page
+│   │   │   └── SupervisorDashboard.jsx
+│   │   ├── Navbar.jsx               # Navigation bar (inline CSS)
+│   │   └── main.jsx, index.css, etc.
 │
 └── shared/
-├── requests.json # Stores agent-submitted questions
-└── knowledge_base.json # Stores learned Q&A pairs
-
-
+    ├── requests.json                # Stores agent-submitted questions
+    └── knowledge_base.json          # Stores learned Q&A pairs
 
 ---
 
