@@ -1,22 +1,23 @@
-# 🧠 Frontdesk AI – Smart Helpdesk System
+🧠 Frontdesk AI – Smart Helpdesk & Offline Voice System
 
-An intelligent helpdesk platform where **frontdesk agents** forward customer questions, and **supervisors** review and respond.  
-Each response automatically updates the shared knowledge base, helping the AI learn over time.
+An intelligent human-in-the-loop helpdesk platform where frontdesk agents forward customer questions and supervisors review and respond.
+With every new response, the system automatically learns and updates its shared knowledge base — and now it even works offline with speech!
 
----
+🚀 Features
 
-## 🚀 Features
+🗂️ Agent Module – Submits customer queries via /agent/request_help
 
-- 🗂️ **Agent Module** – Submits customer queries via `/agent/request_help`
-- 👩‍💼 **Supervisor Module** – Reviews pending questions and responds from the web dashboard
-- 📚 **Knowledge Base Learning** – Every supervisor response is saved for future automatic replies
-- ⚡ **Real-Time Integration** – Backend (FastAPI) and Frontend (React) communicate live via REST API
-- 💾 **Persistent Storage** – All data stored in JSON files inside the `shared/` directory
+👩‍💼 Supervisor Module – Web dashboard to view and respond to pending questions
 
----
+🧠 Knowledge Learning System – Every supervisor answer is saved and used for future responses
 
-## 🏗️ Project Structure
+🎙️ Offline Voice Mode – Uses Vosk for speech recognition and gTTS for text-to-speech (no internet required)
 
+⚡ Real-Time Integration – FastAPI backend + React frontend connected through REST APIs
+
+💾 Persistent Storage – All data stored in JSON files under shared/ directory
+
+🏗️ Project Structure
 frontdesk-ai/
 ├── backend/
 │   ├── main.py                      # FastAPI app entrypoint
@@ -51,91 +52,109 @@ python -m venv venv
 venv\Scripts\activate      # On Windows
 pip install -r requirements.txt
 uvicorn backend.main:app --reload
-Server will start at:
+
+
+Backend starts at:
 👉 http://127.0.0.1:8000
 
-Test routes manually:
+Check docs at:
+👉 http://127.0.0.1:8000/docs
 
-GET /supervisor/pending
-
-POST /supervisor/respond
-
-POST /agent/request_help
-
-Docs: http://127.0.0.1:8000/docs
-
-2️⃣ Frontend Setup
-bash
-Copy code
+🖥️ 2️⃣ Frontend Setup
 cd frontend
 npm install
 npm run dev
+
+
 Frontend runs at:
-👉 http://127.0.0.1:5173
+👉 http://localhost:5173
 
-🧩 How It Works
-Agent submits a query
+🎙️ 3️⃣ Run the Offline Voice Agent
 
-bash
-Copy code
-POST /agent/request_help?caller_id=001&question=Do you offer facial treatments?
-Supervisor views pending requests
-Opens dashboard → sees all unsolved questions.
+Make sure your Vosk model is downloaded and extracted at:
 
-Supervisor responds
+backend/models/vosk-model-small-en-us-0.15/
 
-Click Respond
 
-Type an answer (stored automatically in requests.json)
+Then run:
 
-AI learns the new Q&A in knowledge_base.json
+cd backend
+python agent/livekit_agent.py
 
-AI can auto-answer future similar questions.
 
-🧠 Example Workflow
+Speak into your mic — the agent will recognize your voice, check its knowledge base, and respond using gTTS audio.
+If it doesn’t know the answer, it will ask the supervisor and automatically learn the new response once it’s added.
+
+🧠 How It Works
 Step	Action	Endpoint
-1	Agent sends request	/agent/request_help
-2	Supervisor reviews pending	/supervisor/pending
-3	Supervisor responds	/supervisor/respond
-4	AI learns & saves	shared/knowledge_base.json
+1️⃣	Agent sends request	/agent/request_help
+2️⃣	Supervisor reviews pending	/supervisor/pending
+3️⃣	Supervisor responds	/supervisor/respond
+4️⃣	AI learns & updates	shared/knowledge_base.json
+🧩 Example Workflow
 
-✅ Sample API Responses
-Request Help
+Agent → Supervisor → AI Learning Cycle
 
-json
-Copy code
+Customer asks: “Do you offer facial treatments?”
+
+Agent posts to backend → requests.json
+
+Supervisor opens dashboard and responds:
+
+“Yes, we offer premium facial treatments with organic products.”
+
+AI saves this in knowledge_base.json and answers it automatically next time 🎉
+
+✅ Sample API
+📨 Request Help
+POST /agent/request_help?caller_id=001&question=Do you offer facial treatments?
+
+
+Response:
+
 {
   "id": "d66c36e8-f495-4184-8159-98f671f66385",
   "caller_id": "001",
   "question": "Do you offer facial treatments?",
   "status": "pending"
 }
-Supervisor Respond
 
-json
-Copy code
+🧾 Supervisor Respond
+POST /supervisor/respond
+
+
+Response:
+
 {
   "status": "resolved",
   "id": "d66c36e8-f495-4184-8159-98f671f66385",
   "answer": "Yes, we offer premium facial treatments with organic products."
 }
-👩‍💻 Technologies Used
+
+🛠️ Technologies Used
+
 Backend: FastAPI (Python)
 
 Frontend: React + Vite
 
-Data Storage: JSON files
+Speech Recognition: Vosk (Offline STT)
+
+Text-to-Speech: gTTS
+
+Storage: JSON
 
 Styling: Inline CSS
 
-Runtime: Node.js + Python 3.10+
+Runtime: Python 3.10+, Node.js
 
-🏁 Status
+🏁 Project Status
+
 ✅ Fully functional prototype
-🧩 Modular codebase
-💡 Demonstrates backend–frontend integration, learning pipeline, and API communication
+🧩 Includes voice interaction and learning logic
+💡 Demonstrates backend–frontend integration + AI memory system
 
-Author: ROHITH T R
-Date: October 2025
-Project: Frontdesk AI (Supervisor Assignment)
+👨‍💻 Author
 
+ROHITH T R
+📅 October 2025
+🎓 Project: Frontdesk AI (Supervisor Assignment)

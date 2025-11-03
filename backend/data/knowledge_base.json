@@ -1,0 +1,17 @@
+{
+    "hello": "Hi there! Welcome to Frontdesk AI. How can I assist you today?",
+    "hi": "Hello! This is Frontdesk AI. How can I help you today?",
+    "hours": "We are open from 9 AM to 7 PM, Monday through Saturday.",
+    "location": "We are located at 123 Main Street, near Central Mall.",
+    "services": "We offer haircuts, coloring, blowouts, and facial treatments.",
+    "hair coloring": "Yes, we provide premium hair coloring services using safe organic dyes.",
+    "facial treatments": "Yes, we offer premium facial treatments with organic products.",
+    "weekend hours": "We are open from 10 AM to 6 PM on weekends.",
+    "book appointment": "Sure! I can help you book an appointment. What day and time work best for you?",
+    "appointment": "I can help you schedule an appointment — could you please tell me your preferred date and time?",
+    "your name": "I am Frontdesk AI, your virtual receptionist!",
+    "thank you": "You are very welcome! Is there anything else I can help you with?",
+    "bye": "Goodbye! Have a wonderful day!",
+    "pricing": "Our haircut prices start at ₹499. Would you like me to tell you about other services too?",
+    "offers": "Yes! We currently have a 20% discount on hair coloring this week."
+}

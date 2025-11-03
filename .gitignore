@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Models and audio files
+models/
+*.mp3
+
+# VSCode settings
+.vscode/
+
+# Logs or temp files
+*.log
+.DS_Store
